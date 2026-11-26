@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "glint.clean-lines",
+  "version": "1.0.0",
+  "name": "清理重复行",
+  "description": "移除空行与重复行，保留首次出现的顺序。",
+  "permissions": ["text.input"],
+  "steps": ["remove-empty-lines", "unique-lines"]
+}

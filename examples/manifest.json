@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "example.uppercase",
+  "name": "大写文本",
+  "description": "去除首尾空白并转为大写。",
+  "version": "1.0.0",
+  "permissions": ["text.input"],
+  "steps": ["trim", "uppercase"]
+}

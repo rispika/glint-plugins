@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "Glint 官方插件库",
+  "plugins": [
+    {
+      "id": "glint.clean-lines",
+      "name": "清理重复行",
+      "description": "移除空行与重复行，保留首次出现的顺序。",
+      "version": "1.0.0",
+      "manifest": "plugins/clean-lines/manifest.json",
+      "sha256": "1a8b0c15a8b5ed6b3c076a4e111a3b53da39542d989197a5b84cf47d307cfa15"
+    },
+    {
+      "id": "glint.uppercase",
+      "name": "大写文本",
+      "description": "去除首尾空白并将文本转换为大写。",
+      "version": "1.0.0",
+      "manifest": "plugins/uppercase/manifest.json",
+      "sha256": "7ffb452c2609ce103883a9a700ad78b963c9fe5b42acedf3e2bcba5b245158f4"
+    }
+  ]
+}

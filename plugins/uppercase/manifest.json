@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "glint.uppercase",
+  "version": "1.0.0",
+  "name": "大写文本",
+  "description": "去除首尾空白并将文本转换为大写。",
+  "permissions": ["text.input"],
+  "steps": ["trim", "uppercase"]
+}
