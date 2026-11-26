@@ -2,6 +2,8 @@
 
 本仓库发布 Glint 声明式文本插件，同时提供第三方插件仓库的格式与创建指南。Glint 默认绑定本仓库，打开插件商城时读取根目录 `registry.json`，展示可安装版本。用户点击安装或更新后，客户端下载对应清单，校验 SHA-256、清单字段和版本，确认安装后保存到本机。
 
+在线目录使用 HTTPS 直达链接，插件清单保持现有 JSON 格式。客户端扩展版本中的仓库功能随 Glint 发布后可用。
+
 官方源地址为 `https://raw.githubusercontent.com/rispika/glint-plugins/main/registry.json`。
 
 ## 使用插件
@@ -17,7 +19,7 @@
 
 1. 在 GitHub 创建一个公开仓库，例如 `your-name/glint-plugins`，也可以 Fork 本仓库。
 2. 复制 `scripts/build-registry.mjs`、`repository.json`、`examples/manifest.json` 和可选的 `.github/workflows/validate.yml`。Fork 后将 `plugins/` 中的示例替换为自己的插件。
-3. 修改 `repository.json` 中的 `name`，作为商城展示的仓库名称。
+3. 修改 `repository.json` 中的 `name`，作为商城展示的仓库名称，将 `official` 设置为 `false`，并为插件 ID 使用自己的前缀。该字段供生成脚本检查命名空间，客户端按预设的官方来源地址识别官方仓库。
 4. 每个插件单独建立一个目录，保存为 `plugins/插件目录/manifest.json`。目录名使用英文字母、数字、下划线或短横线。
 5. 使用 Node.js 22 或更高版本执行生成与校验命令，然后提交生成的 `registry.json` 及插件文件。
 
@@ -25,6 +27,8 @@
 node scripts/build-registry.mjs
 node scripts/build-registry.mjs --check
 ```
+
+仓库通过 `.gitattributes` 将文本换行统一为 LF，Windows 和其他平台检出后均按相同字节计算哈希。创建第三方仓库时一并复制此文件。
 
 目录结构如下。
 

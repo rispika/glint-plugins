@@ -19,6 +19,7 @@ for (const entry of (await readdir(join(root, 'plugins'), { withFileTypes: true 
   const plugin = JSON.parse(bytes.toString('utf8'))
   if (bytes.length > 16 * 1024 || Object.keys(plugin).some(field => !fields.includes(field)) || plugin.schemaVersion !== 1 ||
     !/^[a-z][a-z0-9-]{0,29}(\.[a-z][a-z0-9-]{0,29}){1,3}$/.test(plugin.id) ||
+    plugin.id.startsWith('glint.') !== (config.official === true) ||
     !/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(plugin.version) ||
     !Array.isArray(plugin.permissions) || plugin.permissions.length !== 1 || plugin.permissions[0] !== 'text.input' ||
     !Array.isArray(plugin.steps) || plugin.steps.length < 1 || plugin.steps.length > 8 || plugin.steps.some(step => !allowedSteps.includes(step))) {
