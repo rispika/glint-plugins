@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "glint.keyboard-pet",
+  "version": "1.0.0",
+  "name": "键鼠宠物",
+  "description": "桌面宠物跟随键盘和鼠标活动，支持自定义位置、大小和外观。",
+  "permissions": ["键盘活动", "鼠标活动", "桌面悬浮窗口"],
+  "steps": []
+}

@@ -11,6 +11,14 @@
       "sha256": "1a8b0c15a8b5ed6b3c076a4e111a3b53da39542d989197a5b84cf47d307cfa15"
     },
     {
+      "id": "glint.keyboard-pet",
+      "name": "键鼠宠物",
+      "description": "桌面宠物跟随键盘和鼠标活动，支持自定义位置、大小和外观。",
+      "version": "1.0.0",
+      "manifest": "plugins/keyboard-pet/manifest.json",
+      "sha256": "36075a3a9784fca0e2f4ddb3c2505e09ce26656df14665f1d19acd88e4367531"
+    },
+    {
       "id": "glint.uppercase",
       "name": "大写文本",
       "description": "去除首尾空白并将文本转换为大写。",

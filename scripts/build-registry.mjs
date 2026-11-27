@@ -17,9 +17,13 @@ for (const entry of (await readdir(join(root, 'plugins'), { withFileTypes: true 
   const path = `plugins/${entry.name}/manifest.json`
   const bytes = await readFile(join(root, path))
   const plugin = JSON.parse(bytes.toString('utf8'))
-  const officialVideo = config.official === true && plugin.id === 'glint.video'
-  const validOperations = officialVideo
-    ? Array.isArray(plugin.permissions) && plugin.permissions.join('|') === '网络访问|运行视频处理程序|保存下载文件' && Array.isArray(plugin.steps) && plugin.steps.length === 0
+  const officialPermissions = config.official === true && plugin.id === 'glint.video'
+    ? '网络访问|运行视频处理程序|保存下载文件'
+    : config.official === true && plugin.id === 'glint.keyboard-pet'
+      ? '键盘活动|鼠标活动|桌面悬浮窗口'
+      : null
+  const validOperations = officialPermissions
+    ? Array.isArray(plugin.permissions) && plugin.permissions.join('|') === officialPermissions && Array.isArray(plugin.steps) && plugin.steps.length === 0
     : Array.isArray(plugin.permissions) && plugin.permissions.length === 1 && plugin.permissions[0] === 'text.input' &&
       Array.isArray(plugin.steps) && plugin.steps.length >= 1 && plugin.steps.length <= 8 && plugin.steps.every(step => allowedSteps.includes(step))
   if (bytes.length > 16 * 1024 || Object.keys(plugin).some(field => !fields.includes(field)) || plugin.schemaVersion !== 1 ||
