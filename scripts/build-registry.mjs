@@ -17,12 +17,16 @@ for (const entry of (await readdir(join(root, 'plugins'), { withFileTypes: true 
   const path = `plugins/${entry.name}/manifest.json`
   const bytes = await readFile(join(root, path))
   const plugin = JSON.parse(bytes.toString('utf8'))
+  const officialVideo = config.official === true && plugin.id === 'glint.video'
+  const validOperations = officialVideo
+    ? Array.isArray(plugin.permissions) && plugin.permissions.join('|') === '网络访问|运行视频处理程序|保存下载文件' && Array.isArray(plugin.steps) && plugin.steps.length === 0
+    : Array.isArray(plugin.permissions) && plugin.permissions.length === 1 && plugin.permissions[0] === 'text.input' &&
+      Array.isArray(plugin.steps) && plugin.steps.length >= 1 && plugin.steps.length <= 8 && plugin.steps.every(step => allowedSteps.includes(step))
   if (bytes.length > 16 * 1024 || Object.keys(plugin).some(field => !fields.includes(field)) || plugin.schemaVersion !== 1 ||
     !/^[a-z][a-z0-9-]{0,29}(\.[a-z][a-z0-9-]{0,29}){1,3}$/.test(plugin.id) ||
     plugin.id.startsWith('glint.') !== (config.official === true) ||
     !/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(plugin.version) ||
-    !Array.isArray(plugin.permissions) || plugin.permissions.length !== 1 || plugin.permissions[0] !== 'text.input' ||
-    !Array.isArray(plugin.steps) || plugin.steps.length < 1 || plugin.steps.length > 8 || plugin.steps.some(step => !allowedSteps.includes(step))) {
+    !validOperations) {
     throw new Error(`${path} 清单格式无效`)
   }
   for (const [field, limit] of [['name', 60], ['description', 240]]) {

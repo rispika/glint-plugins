@@ -17,6 +17,14 @@
       "version": "1.0.0",
       "manifest": "plugins/uppercase/manifest.json",
       "sha256": "7ffb452c2609ce103883a9a700ad78b963c9fe5b42acedf3e2bcba5b245158f4"
+    },
+    {
+      "id": "glint.video",
+      "name": "视频解析与下载",
+      "description": "解析视频和播放列表，选择格式并下载。安装时准备 yt-dlp 和 FFmpeg。",
+      "version": "1.2.0",
+      "manifest": "plugins/video/manifest.json",
+      "sha256": "f7b879363f67ddbd5d265222389ebb76a9ce1a2ecab938cf7bcc15c0c8b4c189"
     }
   ]
 }

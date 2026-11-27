@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "glint.video",
+  "version": "1.2.0",
+  "name": "视频解析与下载",
+  "description": "解析视频和播放列表，选择格式并下载。安装时准备 yt-dlp 和 FFmpeg。",
+  "permissions": ["网络访问", "运行视频处理程序", "保存下载文件"],
+  "steps": []
+}
