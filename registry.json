@@ -8,7 +8,8 @@
       "description": "移除空行与重复行，保留首次出现的顺序。",
       "version": "1.0.0",
       "manifest": "plugins/clean-lines/manifest.json",
-      "sha256": "1a8b0c15a8b5ed6b3c076a4e111a3b53da39542d989197a5b84cf47d307cfa15"
+      "sha256": "1a8b0c15a8b5ed6b3c076a4e111a3b53da39542d989197a5b84cf47d307cfa15",
+      "icon": "plugins/clean-lines/icon.svg"
     },
     {
       "id": "glint.keyboard-pet",
@@ -16,7 +17,8 @@
       "description": "桌面宠物跟随键盘和鼠标活动，支持自定义位置、大小和外观。",
       "version": "1.0.0",
       "manifest": "plugins/keyboard-pet/manifest.json",
-      "sha256": "36075a3a9784fca0e2f4ddb3c2505e09ce26656df14665f1d19acd88e4367531"
+      "sha256": "36075a3a9784fca0e2f4ddb3c2505e09ce26656df14665f1d19acd88e4367531",
+      "icon": "plugins/keyboard-pet/icon.svg"
     },
     {
       "id": "glint.uppercase",
@@ -24,7 +26,8 @@
       "description": "去除首尾空白并将文本转换为大写。",
       "version": "1.0.0",
       "manifest": "plugins/uppercase/manifest.json",
-      "sha256": "7ffb452c2609ce103883a9a700ad78b963c9fe5b42acedf3e2bcba5b245158f4"
+      "sha256": "7ffb452c2609ce103883a9a700ad78b963c9fe5b42acedf3e2bcba5b245158f4",
+      "icon": "plugins/uppercase/icon.svg"
     },
     {
       "id": "glint.video",
@@ -32,7 +35,8 @@
       "description": "解析视频和播放列表，选择格式并下载。安装时准备 yt-dlp 和 FFmpeg。",
       "version": "1.2.0",
       "manifest": "plugins/video/manifest.json",
-      "sha256": "f7b879363f67ddbd5d265222389ebb76a9ce1a2ecab938cf7bcc15c0c8b4c189"
+      "sha256": "f7b879363f67ddbd5d265222389ebb76a9ce1a2ecab938cf7bcc15c0c8b4c189",
+      "icon": "plugins/video/icon.svg"
     }
   ]
 }

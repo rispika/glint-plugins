@@ -39,8 +39,10 @@ for (const entry of (await readdir(join(root, 'plugins'), { withFileTypes: true 
   }
   if (ids.has(plugin.id)) throw new Error(`插件 ID 重复 ${plugin.id}`)
   ids.add(plugin.id)
+  const iconFile = (await readdir(join(root, 'plugins', entry.name))).find(name => /^icon\.(svg|png|jpe?g|webp|gif)$/i.test(name))
   plugins.push({ id: plugin.id, name: plugin.name.trim(), description: plugin.description.trim(), version: plugin.version,
-    manifest: path, sha256: createHash('sha256').update(bytes).digest('hex') })
+    manifest: path, sha256: createHash('sha256').update(bytes).digest('hex'),
+    ...(iconFile ? { icon: `plugins/${entry.name}/${iconFile}` } : {}) })
 }
 if (plugins.length > 128) throw new Error('单个仓库最多发布 128 个插件')
 const output = JSON.stringify({ schemaVersion: 1, name: config.name.trim(), plugins }, null, 2) + '\n'

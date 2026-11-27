@@ -4,6 +4,8 @@
 
 视频解析与下载使用 Glint 宿主提供的功能，安装时会检查并准备 yt-dlp 和 FFmpeg。该插件需要支持视频插件的 Glint 版本。
 
+插件目录可以放置 `icon.svg`、`icon.png`、`icon.jpg`、`icon.webp` 或 `icon.gif`，生成索引时会自动登记图标路径。商城展示仓库中的图标。
+
 在线目录使用 HTTPS 直达链接，插件清单保持现有 JSON 格式。客户端扩展版本中的仓库功能随 Glint 发布后可用。
 
 官方源地址为 `https://raw.githubusercontent.com/rispika/glint-plugins/main/registry.json`。
